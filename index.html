@@ -394,17 +394,22 @@ body {
     max-width: 100% !important;
     border: none !important;
   }
-  .form-layout-section {
-    margin-bottom: 5px !important;
-    padding: 5px !important;
-    page-break-inside: avoid !important;
-  }
-  .form-layout-section legend { padding: 1px 5px !important; font-size: 10.5px !important; }
-  .computational-matrix-table th, .computational-matrix-table td {
-    padding: 2px 4px !important;
-    font-size: 11px !important;
-    line-height: 1.1 !important;
-  }
+ .form-layout-section {
+margin-bottom: 12px !important;
+padding: 10px !important;
+page-break-inside: avoid !important;
+}
+.form-layout-section legend { padding: 3px 8px !important; font-size: 11.5px !important; }
+.computational-matrix-table th, .computational-matrix-table td {
+padding: 4.5px 6px !important;
+font-size: 11.5px !important;
+line-height: 1.3 !important;
+}
+.print-page-break {
+page-break-before: always !important;
+break-before: page !important;
+margin-top: 10px !important;
+}
   .form-input-field {
     border: none !important;
     background: transparent !important;
@@ -747,8 +752,8 @@ body {
       </table>
     </div>
   </fieldset>
-  <fieldset class="form-layout-section" id="otherDeductionsBlock">
-    <legend>OTHER DEDUCTIONS WORKSPACE (U/S 80D TO 80U)</legend>
+  <fieldset class="form-layout-section print-page-break" id="otherDeductionsBlock">
+<legend>OTHER DEDUCTIONS WORKSPACE (U/S 80D TO 80U)</legend>
     <p class="section-alert-message no-print">
       *Note: Disabled and reset to 0 under New Tax Regime.
     </p>
