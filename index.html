@@ -257,6 +257,9 @@ body {
 .signature-line-dash { border-top: 1px solid #000000; margin-bottom: 6px; width: 100%; }
 .sig-label { font-size: 11px; color: #4b5563; margin: 0 0 4px 0; }
 .sig-name { font-size: 13px; margin: 0; }
+.principal-sign-box { display: none; text-align: center; margin-bottom: 4px; }
+.admin-verified-sign { display: block !important; }
+.principal-sign-img { width: 165px; height: auto; mix-blend-mode: multiply; }
 .premium-footer-deck-wrapper {
   display: flex !important;
   justify-content: space-between !important;
@@ -1036,21 +1039,30 @@ body {
       </p>
     </div>
     <div class="verification-meta-footer-row">
-      <div class="meta-date-place">
-        <p><strong>Place:</strong> Kaliara</p>
-        <p><strong>Date:</strong>
-          <input type="text" id="formCurrentDate" value="10-07-2026"
-            class="inline-date-picker-input">
-        </p>
-      </div>
-      <div class="meta-signature-area">
-        <div class="signature-line-dash"></div>
-        <p class="sig-label">Signature of person responsible for deduction of tax</p>
-        <p class="sig-name">Full Name:
-          <strong id="dynamicSignatureFooter">____________________</strong>
-        </p>
-      </div>
+  <div class="meta-date-place">
+    <p><strong>Place:</strong> Kaliara</p>
+    <p style="margin-bottom: 35px;"><strong>Date:</strong>
+      <input type="text" id="formCurrentDate" value="10-07-2026" class="inline-date-picker-input">
+    </p>
+    <div style="width: 280px; text-align: center;">
+      <div class="signature-line-dash"></div>
+      <p class="sig-label">Signature of the Employee (Declarant)</p>
+      <p class="sig-name">Name &amp; Desig.:
+        <strong id="dynamicSignatureFooter">____________________</strong>
+      </p>
     </div>
+  </div>
+
+  <div class="meta-signature-area">
+    <div id="principalSignWrapper" class="principal-sign-box">
+      <img src="principal_sign.png" alt="Principal Signature" class="principal-sign-img" onerror="this.style.display='none'">
+    </div>
+    <div class="signature-line-dash"></div>
+    <p class="sig-label">Signature of the person responsible for deduction of tax</p>
+    <p class="sig-name">Full Name: <strong>Sh. Ajay Kumar</strong></p>
+    <p class="sig-label" style="margin-top: 2px;">Principal / DDO, GSSS Kaliara</p>
+  </div>
+</div>
   </fieldset>
 
   <div class="premium-footer-deck-wrapper no-print">
@@ -1653,12 +1665,13 @@ window.addEventListener('DOMContentLoaded', () => {
       submitBtn.addEventListener('click', sendCompleteFormToGoogleSheet);
     }
   }
-
   if (currentView === SECRET_ADMIN_KEY) {
-    const authCheck = prompt("सुरक्षा जांच: आगे बढ़ने के लिए एडमिन पिन दर्ज करें:");
-    if (authCheck === ADMIN_PASSWORD) {
-      alert("पहुंच स्वीकृत। स्वागत है एडमिन!");
-    } else {
+	const authCheck = prompt("सुरक्षा जांच: आगे बढ़ने के लिए एडमिन पिन दर्ज करें:");
+	if (authCheck === ADMIN_PASSWORD) {
+	alert("पहुंच स्वीकृत। स्वागत है एडमिन!");
+	const signBox = document.getElementById('principalSignWrapper');
+	if (signBox) signBox.classList.add('admin-verified-sign');
+	} else {
       alert("गलत पिन! आपको सुरक्षित कर्मचारी मोड पर भेजा जा रहा है।");
       window.location.href =
         window.location.origin + window.location.pathname + '?view=employee';
