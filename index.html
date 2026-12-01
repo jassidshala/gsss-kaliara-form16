@@ -257,9 +257,42 @@ body {
 .signature-line-dash { border-top: 1px solid #000000; margin-bottom: 6px; width: 100%; }
 .sig-label { font-size: 11px; color: #4b5563; margin: 0 0 4px 0; }
 .sig-name { font-size: 13px; margin: 0; }
+.print-only-sig-block { display: none !important; }
+.principal-center-row { display: none !important; }
 .principal-sign-box { display: none; text-align: center; margin-bottom: 4px; }
 .admin-verified-sign { display: block !important; }
 .principal-sign-img { width: 165px; height: auto; mix-blend-mode: multiply; }
+.decl-checkbox-wrapper {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  background-color: #f8fafc;
+  border: 1px solid #cbd5e1;
+  padding: 10px 12px;
+  border-radius: 6px;
+  margin-bottom: 18px;
+}
+.decl-checkbox-input {
+  width: 18px;
+  height: 18px;
+  margin-top: 3px;
+  cursor: pointer;
+  accent-color: #1e3a8a;
+}
+@media print {
+  .print-only-sig-block { display: block !important; }
+  .principal-center-row {
+    display: flex !important;
+    justify-content: center !important;
+    width: 100% !important;
+    margin-top: 25px !important;
+  }
+  .decl-checkbox-wrapper {
+    background: transparent !important;
+    border: none !important;
+    padding: 0 !important;
+  }
+}
 .premium-footer-deck-wrapper {
   display: flex !important;
   justify-content: space-between !important;
@@ -1023,53 +1056,55 @@ margin-top: 10px !important;
     </div>
   </fieldset>
   <fieldset class="form-layout-section execution-verification-card">
-    <legend>Verification</legend>
-    <div class="verification-text-body">
-      <p>
-        I, <span id="declNameLabel" class="input-underline-text"
-          style="min-width: 150px; display: inline-block;">____________________</span>,
-        son/daughter/wife of Sh.
-        <span style="color: red; font-weight: bold;">*</span>
-        <input type="text" id="employerRelationName"
-          placeholder="Enter Father's/Spouse Name"
-          class="inline-date-picker-input" style="width: 220px;" required
-          oninput="this.value = this.value.toUpperCase();">,
-        working in the capacity as
-        <span id="declDesignationLabel" class="input-underline-text"
-          style="min-width: 120px; display: inline-block;">________________</span>
-        do hereby certify that the information given above is true, complete
-        and correct based on official records, for tax deducted at source from
-        income under the head "Salaries" pursuant to
-        <strong>Section 392 of the Income-tax Act, 2025</strong>.
-      </p>
-    </div>
-    <div class="verification-meta-footer-row">
-  <div class="meta-date-place">
-    <p><strong>Place:</strong> Kaliara</p>
-    <p style="margin-bottom: 35px;"><strong>Date:</strong>
-      <input type="text" id="formCurrentDate" value="10-07-2026" class="inline-date-picker-input">
-    </p>
-    <div style="width: 280px; text-align: center;">
-      <div class="signature-line-dash"></div>
-      <p class="sig-label">Signature of the Employee (Declarant)</p>
-      <p class="sig-name">Name &amp; Desig.:
-        <strong id="dynamicSignatureFooter">____________________</strong>
-      </p>
-    </div>
-  </div>
-
-  <div class="meta-signature-area">
-    <div id="principalSignWrapper" class="principal-sign-box">
-      <img src="principal_sign.png" alt="Principal Signature" class="principal-sign-img" onerror="this.style.display='none'">
-    </div>
-    <div class="signature-line-dash"></div>
-    <p class="sig-label">Signature of the person responsible for deduction of tax</p>
-    <p class="sig-name">Full Name: <strong>Sh. Ajay Kumar</strong></p>
-    <p class="sig-label" style="margin-top: 2px;">Principal / DDO, GSSS Kaliara</p>
-  </div>
+<legend>Verification</legend>
+<div class="verification-text-body decl-checkbox-wrapper">
+<input type="checkbox" id="declAgreeCheckbox" class="decl-checkbox-input" required>
+<label for="declAgreeCheckbox" style="cursor: pointer; margin: 0;">
+I, <span id="declNameLabel" class="input-underline-text"
+style="min-width: 150px; display: inline-block;">_____________</span>,
+son/daughter/wife of Sh.
+<span class="no-print" style="color: red; font-weight: bold;">*</span>
+<input type="text" id="employerRelationName"
+placeholder="Enter Father's/Spouse Name"
+class="inline-date-picker-input" style="width: 220px;" required
+oninput="this.value = this.value.toUpperCase();">,
+working in the capacity as
+<span id="declDesignationLabel" class="input-underline-text"
+style="min-width: 120px; display: inline-block;">__________</span>
+do hereby certify that the information given above is true, complete
+and correct based on official records, for tax deducted at source from
+income under the head "Salaries" pursuant to
+<strong>Section 392 of the Income-tax Act, 2025</strong>.
+</label>
 </div>
-  </fieldset>
+<div class="verification-meta-footer-row">
+<div class="meta-date-place">
+<p><strong>Place:</strong> Kaliara (Kangra)</p>
+<p><strong>Date:</strong>
+<input type="text" id="formCurrentDate" value="10-07-2026" class="inline-date-picker-input">
+</p>
+</div>
 
+<div class="meta-signature-area print-only-sig-block" style="margin-top: 25px;">
+<div class="signature-line-dash"></div>
+<p class="sig-label">Signature of the Employee (Declarant)</p>
+<p class="sig-name">Name &amp; Desig.:
+<strong id="dynamicSignatureFooter">____________________</strong>
+</p>
+</div>
+</div>
+<div class="principal-center-row">
+<div class="meta-signature-area">
+<div id="principalSignWrapper" class="principal-sign-box">
+<img src="principal_sign.png" alt="Principal Signature" class="principal-sign-img" onerror="this.style.display='none'">
+</div>
+<div class="signature-line-dash"></div>
+<p class="sig-label">Signature of the person responsible for deduction of tax</p>
+<p class="sig-name">Full Name: <strong>Sh. Ajay Kumar</strong></p>
+<p class="sig-label" style="margin-top: 2px;">Principal / DDO, GSSS Kaliara</p>
+</div>
+</div>
+</fieldset>
   <div class="premium-footer-deck-wrapper no-print">
     <div class="system-craft-badge-panel">
       <div class="badge-flex-container">
@@ -1515,14 +1550,19 @@ async function sendCompleteFormToGoogleSheet() {
     ? document.getElementById('employerTAN').value.trim() : "";
   const checkRelation = document.getElementById('employerRelationName')
     ? document.getElementById('employerRelationName').value.trim() : "";
+const declCheckbox = document.getElementById('declAgreeCheckbox');
+if (declCheckbox && !declCheckbox.checked) {
+alert("कृपया घोषणा (Verification Checkbox) पर टिक करें, तभी फॉर्म सबमिट होगा।");
+declCheckbox.focus();
+return;
+}
 
-  if (!checkName || !checkDesig || !checkRelation ||
-      !/^[A-Z]{5}[0-9]{4}[A-Z]{1}$/.test(checkPan) ||
-      !/^[A-Z]{4}[0-9]{5}[A-Z]{1}$/.test(checkTan)) {
-    alert("Submission Rejected: Fill Name, Designation, Relation Name, and valid PAN/TAN.");
-    return;
-  }
-
+if (!checkName || !checkDesig || !checkRelation ||
+!/^[A-Z]{5}[0-9]{4}[A-Z]{1}$/.test(checkPan) ||
+!/^[A-Z]{4}[0-9]{5}[A-Z]{1}$/.test(checkTan)) {
+alert("Submission Rejected: Fill Name, Designation, Relation Name, and valid PAN/TAN.");
+return;
+}
   const submitNode = document.querySelector('.btn-excel-submit')
     || document.getElementById('officeSubmitBtn');
   const originalText = submitNode ? submitNode.innerText : "Submit Tax Data";
@@ -1544,7 +1584,6 @@ async function sendCompleteFormToGoogleSheet() {
       alert("Security Alert: इस PAN का डेटा पहले ही दर्ज है। सुधार के लिए एडमिन से संपर्क करें।");
       return;
     }
-
     if (submitNode) submitNode.innerText = "Syncing with Cloud Sheet...";
 
     const payload = {};
